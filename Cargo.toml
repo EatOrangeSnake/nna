@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 description = "NNA(Natural Number Array), A creative unsigned big integer."
 license = "MIT"
-repository = "https://gitcode.com/OrangeSnake/nna.git"
+repository = "https://gitcode.com/xxcs_orginazation/nna"
 readme = "./readme/zh-cn.md"
 
 [dependencies]
