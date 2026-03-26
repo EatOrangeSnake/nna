@@ -33,13 +33,11 @@ impl<T> cc_traits::PushBack for CCVD<T> {
 #[test]
 fn test_sub () {
     use crate::sub;
-    let mut suber = sub!(
-        ([0, 0, 0, 0, 0, 0] as [u8;_]).into_iter(), 
-        ([255, 255, 255] as [u8;_]).into_iter(), 
+    let (result, overflow): (Vec<u8>, bool) = sub!(
+        [0u8, 0, 0, 0, 0, 0], 
+        [255u8, 255, 255], 
         CCVD::<u8>::new(), 
         u8
     );
-    let result: Vec<u8> = (&mut suber).collect();
-    let overflow = suber.overflow;
     println!("Result: {:?}, Overflow: {}.", result, overflow);
 }

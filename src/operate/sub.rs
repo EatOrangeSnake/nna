@@ -93,9 +93,25 @@ C: Into<B::Item> + From<bool> + ConstZero + Add<Output = C>
 #[macro_export]
 macro_rules! sub {
     ($first: expr, $second: expr, $buffer: expr) => {
-        $crate::Suber::new($first, $second, $buffer)
+        {
+            let iter = $crate::Suber::new(
+                IntoIterator::into_iter($first), 
+                IntoIterator::into_iter($second), 
+                $buffer
+            );
+            let overflow = iter.overflow;
+            (iter.collect(), overflow)
+        }
     };
     ($first: expr, $second: expr, $buffer: expr, $carry: ty) => {
-        $crate::Suber::<_, _, _, $carry>::new($first, $second, $buffer)
+        {
+            let iter = $crate::Suber::<_, _, _, $carry>::new(
+                IntoIterator::into_iter($first), 
+                IntoIterator::into_iter($second), 
+                $buffer
+            );
+            let overflow = iter.overflow;
+            (iter.collect(), overflow)
+        }
     }
 }

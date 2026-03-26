@@ -24,7 +24,7 @@ use num_traits::{ConstOne, ConstZero, ops::overflowing::{OverflowingAdd, Overflo
 /// `L: Copy = <I as Iterator>::Item`：输出的NNA迭代器的元素类型（Limb）
 /// `C: Copy = L`：存储进位的类型，**需要存储0,1,2**
 /// 
-/// [加法理论](../prove/operator/add/en.md)
+/// [加法理论](../../prove/operator/add/en.md)
 pub struct Adder<I: Iterator, J: Iterator, L: Copy = <I as Iterator>::Item, C: Copy = L> {
     first: I, 
     second: J, 

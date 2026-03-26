@@ -9,13 +9,13 @@
 //! - 加法调用简化宏：[`crate::add!`]
 //! - 减法调用简化宏：[`crate::sub!`]
 //! 
+//! 目前减法API暂无文档和注释。
+//! 
 //! [表达法的数学表示](../prove/expression/en.md)
 
-mod add; // 加法模块，不公开
-pub use add::Adder; // 加法迭代器
-
-mod sub; // 减法模块，不公开
-pub use sub::Suber; // 减法迭代器
+mod operate; // 装有操作和运算的模块，对于用户透明
+pub use operate::add::Adder; // 加法运算
+pub use operate::sub::Suber; // 减法运算
 
 #[cfg(test)]
 mod tests; // 测试专用，对于用户透明
