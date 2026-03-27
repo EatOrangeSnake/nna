@@ -6,6 +6,7 @@
 //! 对于本[`crate`]：
 //! - 加法迭代器：[`crate::Adder`]
 //! - 减法迭代器：[`crate::Suber`]
+//! - 基转换迭代器：[`crate::Converter`]
 //! - 加法调用简化宏：[`crate::add!`]
 //! - 减法调用简化宏：[`crate::sub!`]
 //! 

@@ -36,6 +36,8 @@ impl<I: Iterator, J: Iterator, L: Copy, C: Copy> Adder<I, J, L, C> {
     /// 
     /// `first`：第一个加数的NNA迭代器
     /// `second`：第二个加数的NNA迭代器
+    #[inline(always)]
+    #[must_use]
     pub const fn new (first: I, second: J) -> Self where C: ConstZero {
         Self {
             first: first, 

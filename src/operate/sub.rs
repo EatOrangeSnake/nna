@@ -1,32 +1,35 @@
-use core::{mem::{MaybeUninit, transmute}, ops::{Add, Sub}};
+use core::{mem::MaybeUninit, ops::{Add, Sub}};
 use cc_traits::{Collection, PopBack, PopFront, PushBack};
 use num_traits::{ConstOne, ConstZero, bounds::UpperBounded, ops::overflowing::OverflowingSub};
 
-pub struct Suber<I: Iterator, J: Iterator, B: Collection, C: Copy = <B as Collection>::Item> where B::Item: Copy {
+pub struct Suber<I: Iterator, J: Iterator, B: Collection, C: Copy = <B as Collection>::Item> {
     buffer: B, 
     first: I, 
     second: J, 
     carry: C, 
     pub overflow: bool
 }
-impl<I: Iterator, J: Iterator, B: Collection, C: Copy> Suber<I, J, B, C> where B::Item: Copy {
+impl<I: Iterator, J: Iterator, B: Collection, C: Copy> Suber<I, J, B, C> {
+    #[inline(always)]
+    #[must_use]
+    #[allow(invalid_value)]
     pub const fn new (first: I, second: J, buffer: B) -> Self where C: ConstZero {
         Self {
             buffer: buffer, 
             first: first, 
             second: second, 
             carry: C::ZERO, 
-            overflow: unsafe{transmute(MaybeUninit::<bool>::uninit())}
+            overflow: unsafe{MaybeUninit::<bool>::uninit().assume_init()}
         }
     }
 }
 
 impl<I: Iterator, J: Iterator, B: Collection, C: Copy> Iterator for Suber<I, J, B, C> where
-I::Item: Into<B::Item>, 
-J::Item: Into<B::Item>, 
-B: PopBack + PushBack + PopFront, 
-B::Item: OverflowingSub + Sub + ConstOne + UpperBounded + PartialEq + Copy, 
-C: Into<B::Item> + From<bool> + ConstZero + Add<Output = C>
+    I::Item: Into<B::Item>, 
+    J::Item: Into<B::Item>, 
+    B: PopBack + PushBack + PopFront, 
+    B::Item: OverflowingSub + Sub + ConstOne + UpperBounded + PartialEq, 
+    C: Into<B::Item> + From<bool> + ConstZero + Add<Output = C>
 {
     type Item = B::Item;
     fn next(&mut self) -> Option<Self::Item> {
