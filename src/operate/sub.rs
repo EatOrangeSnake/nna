@@ -2,6 +2,7 @@ use core::{mem::MaybeUninit, ops::{Add, Sub}};
 use cc_traits::{Collection, PopBack, PopFront, PushBack};
 use num_traits::{ConstOne, ConstZero, bounds::UpperBounded, ops::overflowing::OverflowingSub};
 
+#[must_use]
 pub struct Suber<I: Iterator, J: Iterator, B: Collection, C: Copy = <B as Collection>::Item> {
     buffer: B, 
     first: I, 

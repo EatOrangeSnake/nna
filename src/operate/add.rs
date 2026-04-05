@@ -25,6 +25,8 @@ use num_traits::{ConstOne, ConstZero, ops::overflowing::{OverflowingAdd, Overflo
 /// `C: Copy = L`：存储进位的类型，**需要存储0,1,2**
 /// 
 /// [加法理论](../../prove/operator/add/en.md)
+
+#[must_use]
 pub struct Adder<I: Iterator, J: Iterator, L: Copy = <I as Iterator>::Item, C: Copy = L> {
     first: I, 
     second: J, 
