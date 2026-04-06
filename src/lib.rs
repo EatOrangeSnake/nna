@@ -1,4 +1,4 @@
-#![cfg_attr(any(test, debug_assertions), no_std)] // 是的，我们支持嵌入式环境！
+#![cfg_attr(not(any(test, debug_assertions)), no_std)] // 是的，我们支持嵌入式环境！
 
 //! # NNA，一种大数表示法。
 //! 
