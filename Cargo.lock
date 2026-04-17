@@ -16,7 +16,7 @@ checksum = "3bbe91dbe95d4e56dabbe014d89a4ed4809a64f25b63ba672b5a1191c190cddb"
 
 [[package]]
 name = "nna"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "data_structure_traits",
  "num-traits",
