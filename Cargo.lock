@@ -9,16 +9,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
 
 [[package]]
-name = "cc-traits"
-version = "2.0.0"
+name = "data_structure_traits"
+version = "0.1.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "060303ef31ef4a522737e1b1ab68c67916f2a787bb2f4f54f383279adba962b5"
+checksum = "3bbe91dbe95d4e56dabbe014d89a4ed4809a64f25b63ba672b5a1191c190cddb"
 
 [[package]]
 name = "nna"
 version = "0.1.2"
 dependencies = [
- "cc-traits",
+ "data_structure_traits",
  "num-traits",
 ]
 

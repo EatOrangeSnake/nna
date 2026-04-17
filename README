@@ -10,6 +10,19 @@
 - 加法调用简化宏：`crate::add!`
 - 减法调用简化宏：`crate::sub!`
 
+加法示例代码：
+```rust
+use crate::add;
+
+#[test]
+fn main () {
+    let a = vec![7u32, 7, 7];
+    let b = vec![4u32, 5, 6, 7];
+    let r: Vec<u32> = add!(a, b, u8);
+    dbg!(r);
+}
+```
+
 ## *NNA*的优势
 *NNA*有以下相较于其他大数非常突出的优势：
 - *NNA*表达紧凑，能够**减少大量表达冗余并减少运算循环次数**。

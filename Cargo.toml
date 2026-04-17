@@ -10,7 +10,7 @@ keywords = ["bigint", "unsigned", "iterator"]
 categories = ["algorithms", "data-structures", "finance", "mathematics", "no-std"]
 
 [dependencies]
-cc-traits = "2.0.0"
+data_structure_traits = "0.1.12"
 num-traits = "0.2.19"
 
 [target.x86_64-unknown-linux-gnu]

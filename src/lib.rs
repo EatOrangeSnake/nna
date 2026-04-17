@@ -15,8 +15,8 @@
 //! [表达法的数学表示](../prove/expression/en.md)
 
 mod operate; // 装有操作和运算的模块，对于用户透明
-pub use operate::add::Adder; // 加法运算
-pub use operate::sub::Suber; // 减法运算
+pub use operate::Adder; // 加法运算
+pub use operate::Suber; // 减法运算
 
 #[cfg(test)]
 mod tests; // 测试专用，对于用户透明
