@@ -1,7 +1,7 @@
 # `nna`——***NNA***（Natural Number Array）
 
 ## 功能
-主要功能是**提供自然数大数运算**。但与传统实现不同，我们对大数的表示法进行了优化，名为***NNA***。具体数学推导见[NNA表示法](./prove/expression)。
+主要功能是**提供自然数大数运算**。但与传统实现不同，我们对大数的表示法进行了优化，名为***NNA***。具体数学推导见[NNA表示法](./prove/expression.cn.md)。
 
 # API
 对于本`crate`：
