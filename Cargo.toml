@@ -5,7 +5,7 @@ edition = "2024"
 description = "NNA(Natural Number Array), A creative unsigned big integer."
 license = "MIT"
 repository = "https://gitcode.com/xxcs_orginazation/nna"
-readme = "./readme/zh-cn.md"
+readme = "./README"
 keywords = ["bigint", "unsigned", "iterator"]
 categories = ["algorithms", "data-structures", "finance", "mathematics", "no-std"]
 
