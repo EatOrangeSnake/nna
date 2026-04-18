@@ -1,6 +1,6 @@
 [package]
 name = "nna"
-version = "0.1.3"
+version = "0.1.4"
 edition = "2024"
 description = "NNA(Natural Number Array), A creative unsigned big integer."
 license = "MIT"
