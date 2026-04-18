@@ -3,7 +3,7 @@ use data_structure_traits::{Collection, Deque};
 use num_traits::{ConstOne, ConstZero, bounds::UpperBounded, ops::overflowing::OverflowingSub};
 
 #[must_use]
-pub struct Suber<I: Iterator, J: Iterator, B: Collection, T, C: Copy=T> {
+pub struct Suber<I: Iterator, J: Iterator, B: Collection, T, C: Copy = T> {
     buffer: B, 
     first: I, 
     second: J, 
