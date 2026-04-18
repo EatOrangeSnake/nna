@@ -8,7 +8,7 @@ pub struct Suber<I: Iterator, J: Iterator, B: Collection, T, C: Copy = T> {
     first: I, 
     second: J, 
     carry: C, 
-    pub overflow: bool, 
+    pub overflow: MaybeUninit<bool>, 
     _phantom: PhantomData<T>
 }
 impl<I: Iterator, J: Iterator, B: Collection, T, C: Copy> Suber<I, J, B, T, C> {
@@ -21,7 +21,7 @@ impl<I: Iterator, J: Iterator, B: Collection, T, C: Copy> Suber<I, J, B, T, C> {
             first: first, 
             second: second, 
             carry: C::ZERO, 
-            overflow: unsafe{MaybeUninit::<bool>::uninit().assume_init()}, 
+            overflow: MaybeUninit::<bool>::uninit(), 
             _phantom: PhantomData
         }
     }
@@ -64,12 +64,12 @@ impl<I: Iterator, J: Iterator, B: Collection, T, C: Copy> Iterator for Suber<I, 
                     self.buffer.push_back(limb);
                 }
                 (None, Some(_second)) => {
-                    self.overflow = true;
+                    self.overflow.write(true);
                     return None;
                 }
                 (None, None) => {
                     if self.carry.is_zero() {
-                        self.overflow = false;
+                        self.overflow.write(false);
                         return self.buffer.pop_front();
                     } else {
                         while let Some(limb) = self.buffer.pop_back() {
@@ -82,7 +82,7 @@ impl<I: Iterator, J: Iterator, B: Collection, T, C: Copy> Iterator for Suber<I, 
                                 break;
                             }
                         }
-                        self.overflow = true;
+                        self.overflow.write(true);
                         return None;
                     }
                 }
